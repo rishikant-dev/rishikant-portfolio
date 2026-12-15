@@ -165,28 +165,28 @@ export default function ProjectsSection() {
                       View Project Details
                     </button>
 
-                    {hasLive ? (
+                    {hasLive && (
                       <a
                         href={project.integration.liveUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/25"
                       >
-                        Launch App
+                        Live Demo
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
-                    ) : (
-                      <a
-                        href={project.integration.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white"
-                      >
-                        <FolderGit2 className="h-3.5 w-3.5" />
-                        GitHub
-                        <ArrowUpRight className="h-3 w-3 opacity-70" />
-                      </a>
                     )}
+
+                    <a
+                      href={project.integration.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white"
+                    >
+                      <FolderGit2 className="h-3.5 w-3.5" />
+                      GitHub
+                      <ArrowUpRight className="h-3 w-3 opacity-70" />
+                    </a>
                   </div>
                 </div>
               </article>
@@ -268,23 +268,40 @@ export default function ProjectsSection() {
             </div>
 
             <div className="mt-6 rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-300">
                   <PlugZap className="h-4 w-4" />
-                  Project Integration Slot
+                  {selectedProject.integration.liveUrl ? 'Live Deployment & Repository' : 'Project Integration Slot'}
                 </span>
-                <code className="rounded bg-black/40 px-2 py-0.5 font-mono text-[11px] text-zinc-300">
-                  {selectedProject.integration.mountPath}
-                </code>
+                <span className="rounded bg-black/40 px-2 py-0.5 font-mono text-[11px] text-zinc-300">
+                  {selectedProject.integration.status}
+                </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-zinc-300">
-                {selectedProject.integration.nextStep} Update{' '}
-                <code className="text-emerald-300">
-                  src/data/portfolioData.js
-                </code>{' '}
-                with your live URL or embedded component when adding this
-                project.
+                {selectedProject.integration.nextStep}
               </p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {selectedProject.integration.liveUrl && (
+                  <a
+                    href={selectedProject.integration.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400"
+                  >
+                    Open Live App
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                <a
+                  href={selectedProject.integration.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-white transition hover:bg-white/10"
+                >
+                  <FolderGit2 className="h-3.5 w-3.5" />
+                  View Source on GitHub
+                </a>
+              </div>
             </div>
           </div>
         </div>

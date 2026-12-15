@@ -52,11 +52,11 @@ export const projects = [
       'GPT-4o mini',
     ],
     integration: {
-      status: 'Slot Ready',
+      status: 'Live on Render',
       mountPath: '/projects/learn-ai',
-      liveUrl: '',
+      liveUrl: 'https://learnai-tutor-platform.onrender.com',
       repoUrl: 'https://github.com/rishikant-dev/learnai-tutor-platform',
-      nextStep: 'Link deployed Vite + Express URL or embed interactive demo inside this route.',
+      nextStep: 'Live full-stack deployment active on Render.',
     },
   },
   {
@@ -75,11 +75,11 @@ export const projects = [
     ],
     tech: ['Node.js', 'Convex DB', 'Clerk', 'Shadcn UI', 'GPT-4o mini'],
     integration: {
-      status: 'Slot Ready',
+      status: 'Live on Render',
       mountPath: '/projects/ai-fitness-coach',
-      liveUrl: '',
+      liveUrl: 'https://ai-fitness-coach-awbg.onrender.com',
       repoUrl: 'https://github.com/rishikant-dev/ai-fitness-coach',
-      nextStep: 'Connect Clerk + Convex live deployment URL or interactive chat preview.',
+      nextStep: 'Live full-stack deployment active on Render.',
     },
   },
   {
@@ -98,11 +98,11 @@ export const projects = [
     ],
     tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'PostgreSQL'],
     integration: {
-      status: 'Slot Ready',
+      status: 'Live on Render',
       mountPath: '/projects/cab-booking',
-      liveUrl: '',
+      liveUrl: 'https://online-cab-booking-ibid.onrender.com',
       repoUrl: 'https://github.com/rishikant-dev/online-cab-booking',
-      nextStep: 'Attach live booking UI + PostgreSQL backend demo endpoint.',
+      nextStep: 'Live full-stack deployment active on Render.',
     },
   },
   {
@@ -121,11 +121,11 @@ export const projects = [
     ],
     tech: ['Java', 'Search Filtering', 'Admin Controls', 'User Views'],
     integration: {
-      status: 'Slot Ready',
+      status: 'Live on Render',
       mountPath: '/projects/lost-and-found',
-      liveUrl: '',
+      liveUrl: 'https://college-lost-and-found-java.onrender.com',
       repoUrl: 'https://github.com/rishikant-dev/college-lost-and-found-java',
-      nextStep: 'Embed screenshots, walkthrough video, or hosted Java portal link.',
+      nextStep: 'Live Java 17 portal deployment active on Render.',
     },
   },
 ];

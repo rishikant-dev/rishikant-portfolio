@@ -144,7 +144,7 @@ export default function Hero() {
 
               <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs text-emerald-300">
                 <Sparkles className="h-4 w-4 shrink-0" />
-                Modular project slots ready to connect live demos &amp; repos.
+                All 4 resume projects deployed live on Render &amp; GitHub.
               </div>
             </div>
           </div>
