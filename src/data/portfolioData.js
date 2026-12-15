@@ -124,7 +124,7 @@ export const projects = [
       status: 'Slot Ready',
       mountPath: '/projects/lost-and-found',
       liveUrl: '',
-      repoUrl: 'https://github.com/rishikant-dev',
+      repoUrl: 'https://github.com/rishikant-dev/college-lost-and-found-java',
       nextStep: 'Embed screenshots, walkthrough video, or hosted Java portal link.',
     },
   },
