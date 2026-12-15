@@ -55,7 +55,7 @@ export const projects = [
       status: 'Slot Ready',
       mountPath: '/projects/learn-ai',
       liveUrl: '',
-      repoUrl: 'https://github.com/rishikant-dev',
+      repoUrl: 'https://github.com/rishikant-dev/learnai-tutor-platform',
       nextStep: 'Link deployed Vite + Express URL or embed interactive demo inside this route.',
     },
   },
