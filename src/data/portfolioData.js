@@ -78,7 +78,7 @@ export const projects = [
       status: 'Slot Ready',
       mountPath: '/projects/ai-fitness-coach',
       liveUrl: '',
-      repoUrl: 'https://github.com/rishikant-dev',
+      repoUrl: 'https://github.com/rishikant-dev/ai-fitness-coach',
       nextStep: 'Connect Clerk + Convex live deployment URL or interactive chat preview.',
     },
   },
