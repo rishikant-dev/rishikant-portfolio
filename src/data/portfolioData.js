@@ -101,7 +101,7 @@ export const projects = [
       status: 'Slot Ready',
       mountPath: '/projects/cab-booking',
       liveUrl: '',
-      repoUrl: 'https://github.com/rishikant-dev',
+      repoUrl: 'https://github.com/rishikant-dev/online-cab-booking',
       nextStep: 'Attach live booking UI + PostgreSQL backend demo endpoint.',
     },
   },
