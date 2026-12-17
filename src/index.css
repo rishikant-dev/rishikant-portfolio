@@ -1,41 +1,299 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+:root {
+  --accentColor: #c2a4ff;
+  --accentDeep: #7f40ff;
+  --backgroundColor: #0b080c;
+  --surfaceColor: #141018;
+  --textColor: #eae5ec;
+  --mutedText: #adacac;
+  --vh: 100svh;
+  --cWidth: calc(100% - 30px);
+  --cMaxWidth: 1920px;
+}
+
+@media screen and (min-width: 768px) {
+  :root {
+    --cWidth: 94%;
+  }
 }
 
 @layer base {
+  * {
+    box-sizing: border-box;
+  }
+
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
   }
 
   body {
-    font-family: var(--font-sans);
-    background-color: #09090b;
-    color: #f4f4f5;
+    margin: 0;
+    font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--backgroundColor);
+    color: var(--textColor);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
-.bg-grid-pattern {
-  background-size: 48px 48px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+/* Hover rolling dual-line link */
+.hover-link {
+  position: relative;
+  display: inline-flex;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
-.spotlight-glow {
-  background: radial-gradient(
-    700px circle at 50% 0%,
-    rgba(16, 185, 129, 0.12),
-    rgba(6, 182, 212, 0.05) 45%,
-    transparent 75%
-  );
+.hover-in {
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+
+.hover-in span.hover-clone {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+}
+
+.hover-link:hover .hover-in {
+  transform: translateY(-100%);
+  color: var(--accentColor);
+}
+
+/* Ambient violet orbs matching MoncyDev landing */
+@keyframes loadingCircle {
+  0% {
+    transform: translate(-55%, -55%) rotateZ(0deg);
+  }
+  100% {
+    transform: translate(-55%, -55%) rotateZ(360deg);
+  }
+}
+
+.landing-circle1 {
+  top: 0;
+  left: 0;
+  z-index: 5;
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background-color: #fb8dff;
+  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.6);
+  filter: blur(70px);
+  opacity: 0.45;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: loadingCircle 8s linear infinite;
+}
+
+.landing-circle2 {
+  top: 50%;
+  right: 0;
+  transform: translate(60%, -50%);
+  z-index: 5;
+  position: fixed;
+  width: 280px;
+  height: 280px;
+  background-color: #fb8dff;
+  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.6);
+  filter: blur(70px);
+  opacity: 0.3;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.character-rim {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -45%) scaleX(1.35);
+  background-color: #f59bf8;
+  box-shadow: inset 66px 35px 85px 0px rgba(85, 0, 255, 0.68);
+  filter: blur(65px);
+  border-radius: 50%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Loading screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #ede7f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.loading-screen.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-pill {
+  position: relative;
+  padding: 2px;
+  border-radius: 100px;
+  background-color: #0b080c;
+  box-shadow: 0 20px 50px rgba(99, 54, 179, 0.35);
+  overflow: hidden;
+}
+
+.loading-pill-glow {
+  position: absolute;
+  inset: -40px;
+  background: conic-gradient(from 0deg, transparent 0deg 220deg, #dec0ff 300deg, #7f40ff 360deg);
+  animation: spinGlow 2.4s linear infinite;
+}
+
+@keyframes spinGlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* What I Do crosshair dashed boxes */
+.what-box-card {
+  position: relative;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  transition: min-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease,
+    border-color 0.35s ease, padding 0.45s ease;
+}
+
+.what-box-card:hover {
+  border-color: rgba(194, 164, 255, 0.65);
+  background-color: rgba(194, 164, 255, 0.04);
+}
+
+.what-corner-tl::before,
+.what-corner-tl::after,
+.what-corner-br::before,
+.what-corner-br::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: #ffffff;
+  border-style: solid;
+  pointer-events: none;
+}
+
+.what-corner-tl::before {
+  top: -2px;
+  left: -2px;
+  border-width: 2.5px 0 0 2.5px;
+}
+
+.what-corner-tl::after {
+  top: -2px;
+  right: -2px;
+  border-width: 2.5px 2.5px 0 0;
+}
+
+.what-corner-br::before {
+  bottom: -2px;
+  left: -2px;
+  border-width: 0 0 2.5px 2.5px;
+}
+
+.what-corner-br::after {
+  bottom: -2px;
+  right: -2px;
+  border-width: 0 2.5px 2.5px 0;
+}
+
+/* Career timeline glow */
+@keyframes timelinePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 6px 2px #d29bff, 0 0 18px 6px #aa42ff;
+  }
+  50% {
+    box-shadow: 0 0 12px 4px #f2c0ff, 0 0 36px 12px #aa42ff;
+  }
+}
+
+.career-orb {
+  animation: timelinePulse 1.4s ease-in-out infinite;
+}
+
+/* Custom cursor */
+.cursor-orb {
+  --size: 46px;
+  position: fixed;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background-color: #d6baff;
+  mix-blend-mode: exclusion;
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.25s ease, height 0.25s ease, top 0.25s ease, left 0.25s ease;
+}
+
+.cursor-orb.is-hovered {
+  --size: 86px;
+}
+
+/* Role swap subtle slide */
+@keyframes roleSlide {
+  0%,
+  44% {
+    transform: translateY(0%);
+  }
+  50%,
+  94% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.role-swap-track {
+  animation: roleSlide 5.5s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .landing-circle1,
+  .loading-pill-glow,
+  .career-orb,
+  .role-swap-track {
+    animation: none;
+  }
+  .cursor-orb {
+    display: none;
+  }
 }

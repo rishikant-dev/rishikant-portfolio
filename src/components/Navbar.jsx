@@ -1,89 +1,34 @@
-import { useState } from 'react';
-import { Menu, X, Github, ArrowUpRight } from 'lucide-react';
+import HoverLink from './HoverLink';
 import { profile } from '../data/portfolioData';
 
-const navLinks = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
-];
-
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#09090b]/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-40">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0b080c] via-[#0b080c]/75 to-transparent"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto flex w-[94%] max-w-[1920px] items-center justify-between gap-3 py-5 text-sm md:py-6 md:text-base">
         <a
           href="#top"
-          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white"
+          className="shrink-0 text-xs font-bold tracking-[0.14em] uppercase text-[#eae5ec] transition-colors hover:text-[#c2a4ff] sm:text-base sm:tracking-[0.2em]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-400 transition group-hover:bg-emerald-500/20">
-            {profile.initials}
-          </span>
-          <span className="hidden sm:inline">{profile.name}</span>
+          {profile.brand}
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-lg px-3 py-1.5 text-sm text-zinc-400 transition hover:bg-white/5 hover:text-white"
-            >
-              {link.label}
-            </a>
-          ))}
+        <a
+          href={`mailto:${profile.email}`}
+          className="hidden text-sm font-medium tracking-wide text-[#eae5ec]/80 lg:inline-flex"
+        >
+          <HoverLink text={profile.email} />
+        </a>
+
+        <nav className="flex shrink-0 items-center gap-3.5 text-[11px] font-semibold tracking-[0.1em] uppercase sm:gap-8 sm:text-sm sm:tracking-[0.16em]">
+          <HoverLink href="#about" text="ABOUT" />
+          <HoverLink href="#work" text="WORK" />
+          <HoverLink href="#contact" text="CONTACT" />
         </nav>
-
-        <div className="flex items-center gap-2">
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-300 sm:inline-flex"
-          >
-            <Github className="h-3.5 w-3.5" />
-            GitHub
-            <ArrowUpRight className="h-3 w-3 opacity-70" />
-          </a>
-
-          <a
-            href="#contact"
-            className="rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400"
-          >
-            Hire Me
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-            className="inline-flex items-center justify-center rounded-lg border border-white/10 p-2 text-zinc-300 hover:bg-white/5 md:hidden"
-          >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
-        </div>
       </div>
-
-      {open && (
-        <div className="border-t border-white/10 bg-[#09090b] px-4 py-3 md:hidden">
-          <div className="flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
     </header>
   );
 }

@@ -1,34 +1,35 @@
+import { useState } from 'react';
+import About from './components/About';
+import Career from './components/Career';
+import Contact from './components/Contact';
+import Cursor from './components/Cursor';
+import Landing from './components/Landing';
+import Loading from './components/Loading';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import ProjectsSection from './components/ProjectsSection';
-import ExperienceSection from './components/ExperienceSection';
-import SkillsSection from './components/SkillsSection';
-import EducationSection from './components/EducationSection';
-import ContactSection from './components/ContactSection';
-import { profile } from './data/portfolioData';
+import SocialIcons from './components/SocialIcons';
+import TechStack from './components/TechStack';
+import WhatIDo from './components/WhatIDo';
+import Work from './components/Work';
 
 export default function App() {
+  const [loaded, setLoaded] = useState(false);
+
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100">
+    <div className="relative min-h-screen bg-[#0b080c] text-[#eae5ec] selection:bg-[#c2a4ff]/30 selection:text-white">
+      <Loading onComplete={() => setLoaded(true)} />
+      <Cursor />
       <Navbar />
-      <main>
-        <Hero />
-        <ProjectsSection />
-        <ExperienceSection />
-        <SkillsSection />
-        <EducationSection />
-        <ContactSection />
+      <SocialIcons />
+
+      <main className={`transition-opacity duration-700 ${loaded ? 'opacity-100' : 'opacity-90'}`}>
+        <Landing />
+        <About />
+        <WhatIDo />
+        <Career />
+        <Work />
+        <TechStack />
+        <Contact />
       </main>
-      <footer className="border-t border-white/10 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-zinc-500 sm:flex-row sm:px-6">
-          <p>
-            © {new Date().getFullYear()} {profile.name}. Built with React, Vite &amp; Tailwind CSS.
-          </p>
-          <p className="font-mono text-zinc-500">
-            Mathura, India · Ready for project integrations
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }
